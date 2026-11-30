@@ -1,4 +1,18 @@
 const list = document.getElementById('list');
+const status = document.getElementById('status');
+
+function setStatus(message) {
+  if (!status) return;
+  status.textContent = message || '';
+}
+
+function clearStatus() {
+  setStatus('');
+}
+
+document.getElementById('title').addEventListener('input', () => {
+  clearStatus();
+});
 
 async function load() {
   const tasks = await (await fetch('/api/tasks')).json();
@@ -15,13 +29,19 @@ async function load() {
 }
 
 document.getElementById('add').onclick = async () => {
-  const title = document.getElementById('title').value;
+  const trimmedTitle = (document.getElementById('title').value || '').trim();
+  if (!trimmedTitle) {
+    setStatus('Task title cannot be blank.');
+    return; // IMPORTANT: do not POST
+  }
+
   await fetch('/api/tasks', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ title })
+    body: JSON.stringify({ title: trimmedTitle })
   });
   document.getElementById('title').value = '';
+  clearStatus();
   load();
 };
 
