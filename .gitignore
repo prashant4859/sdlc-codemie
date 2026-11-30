@@ -27,3 +27,12 @@ coverage/
 # Build output
 dist/
 build/
+
+# Test results
+test-results/
+playwright-report/
+
+# SQLite databases
+*.db
+*.db-shm
+*.db-wal
