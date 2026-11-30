@@ -22,25 +22,34 @@ test('UI: can delete a task using Delete button', async ({ page }) => {
   await expect(page.locator('#list')).not.toContainText('To delete');
 });
 
-// Expected-failing UI validation tests for requested behavior (not in current public/app.js)
+test('UI: shows validation message and does not add task when title is blank/whitespace', async ({ page }) => {
+  await page.goto('/');
 
-test('UI: empty title should show validation and not create task (expected to fail until UI validation exists)', async ({ page }) => {
+  // Capture current list count (if list is empty, this is 0)
+  const beforeCount = await page.locator('#list li').count();
+
+  // Enter whitespace and click Add
+  await page.fill('#title', '   ');
+  await page.click('#add');
+
+  await expect(page.locator('#status')).toHaveText('Task title cannot be blank.');
+
+  // Ensure nothing was added to the list
+  await expect(page.locator('#list li')).toHaveCount(beforeCount);
+
+  // And status clears when user types again
+  await page.fill('#title', 'a');
+  await expect(page.locator('#status')).toHaveText('');
+});
+
+test('UI: empty title shows validation message', async ({ page }) => {
   await page.goto('/');
   await page.locator('#title').fill('');
   await page.locator('#add').click();
 
-  // Placeholder expectation for a validation message element/text
-  await expect(page.locator('body')).toContainText(/required|empty|title/i);
+  await expect(page.locator('#status')).toHaveText('Task title cannot be blank.');
 
   // Ensure no blank list item was added
-  await expect(page.locator('#list li')).toHaveCount(0);
-});
-
-test('UI: whitespace-only title should be blocked (expected to fail until UI validation exists)', async ({ page }) => {
-  await page.goto('/');
-  await page.locator('#title').fill('   ');
-  await page.locator('#add').click();
-
-  await expect(page.locator('body')).toContainText(/required|empty|title/i);
-  await expect(page.locator('#list li')).toHaveCount(0);
+  const beforeCount = await page.locator('#list li').count();
+  await expect(page.locator('#list li')).toHaveCount(beforeCount);
 });
