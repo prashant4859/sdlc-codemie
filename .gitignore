@@ -36,3 +36,6 @@ playwright-report/
 *.db
 *.db-shm
 *.db-wal
+
+# Codemie analytics
+docs/codemie/
