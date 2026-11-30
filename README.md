@@ -6,6 +6,13 @@ The application is implemented with a small Node.js/Express backend and a vanill
 
 ## Features
 
+- Add tasks from the web interface
+- View tasks in reverse creation order
+- Delete existing tasks
+- Persist tasks in a SQLite database
+- Configure the HTTP port and database location with environment variables
+- Client-side validation prevents blank or whitespace-only task titles
+- Accessible status messages via ARIA live regions
 - Create tasks through the browser UI or REST API.
 - List tasks in reverse creation order (newest first).
 - Delete tasks through the browser UI or REST API.

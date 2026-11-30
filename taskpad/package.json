@@ -4,7 +4,9 @@
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
-    "test": "node --test"
+    "test": "npm run test:api && npm run test:ui",
+    "test:api": "node --test test/api/*.test.js test/*.test.js",
+    "test:ui": "playwright test"
   },
   "dependencies": {
     "better-sqlite3": "^13.2.0",
@@ -13,9 +15,5 @@
   "devDependencies": {
     "@playwright/test": "^1.65.1",
     "supertest": "^7.1.4"
-  },
-  "scripts-extended": {
-    "test:api": "node --test test/api/*.test.js",
-    "test:ui": "playwright test"
   }
 }
