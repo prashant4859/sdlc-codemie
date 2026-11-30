@@ -9,6 +9,8 @@ TaskPad is a lightweight task manager built with Node.js, Express, and SQLite. I
 - Delete existing tasks
 - Persist tasks in a SQLite database
 - Configure the HTTP port and database location with environment variables
+- Client-side validation prevents blank or whitespace-only task titles
+- Accessible status messages via ARIA live regions
 
 ## Tech Stack
 
